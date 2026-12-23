@@ -1,7 +1,8 @@
+import { verifyAccessJwt, type AccessEnv } from "./access";
+
 export const corsHeaders = {
   "Access-Control-Allow-Headers": "Content-Type",
   "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
-  "Access-Control-Allow-Origin": "*",
   "Content-Type": "application/json",
 };
 
@@ -39,14 +40,15 @@ export function clearCookie(name: string): string {
 export const SESSION_COOKIE = "recipes_session";
 export const SESSION_DAYS = 30;
 
-export function hasAdminAccess(request: Request): boolean {
-  return Boolean(
-    request.headers.get("CF-Access-Authenticated-User-Email")?.trim(),
-  );
-}
-
-export function requireAdmin(request: Request): Response | null {
-  return hasAdminAccess(request)
+// Admin access requires a valid Cloudflare Access JWT (see access.ts).
+// The CF-Access-Authenticated-User-Email header alone is forgeable on
+// any hostname/path Access does not cover, so it is never trusted here.
+export async function requireAdmin(
+  request: Request,
+  env: AccessEnv,
+): Promise<Response | null> {
+  const email = await verifyAccessJwt(request, env);
+  return email
     ? null
     : jsonError("Cloudflare Access-adminrechten zijn vereist.", 403);
 }

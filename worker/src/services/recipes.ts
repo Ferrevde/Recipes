@@ -21,14 +21,14 @@ export function createRecipeService(db: D1Database): RecipeService {
     },
     async create(input: RecipeInput) {
       const { createRecipe } = await import("../db/recipes");
-      const recipe = validateRecipe({ id: crypto.randomUUID(), ...input });
+      const recipe = validateRecipe({ ...input, id: crypto.randomUUID() });
       if (!recipe) throw new Error("Ongeldig recept");
       await createRecipe(db, recipe);
       return recipe;
     },
     async update(id: string, input: RecipeInput) {
       const { updateRecipe } = await import("../db/recipes");
-      const recipe = validateRecipe({ id, ...input });
+      const recipe = validateRecipe({ ...input, id });
       if (!recipe) throw new Error("Ongeldig recept");
       const ok = await updateRecipe(db, id, recipe);
       if (!ok) throw new Error("Recept niet gevonden");

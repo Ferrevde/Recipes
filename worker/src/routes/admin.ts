@@ -6,6 +6,8 @@ import { validateRecipe } from "@shared/recipe";
 export interface Env {
   DB: D1Database;
   GEMINI_API_KEY?: string;
+  CF_ACCESS_TEAM_DOMAIN?: string;
+  CF_ACCESS_AUD?: string;
 }
 
 export async function handleAdminRequest(
@@ -17,7 +19,7 @@ export async function handleAdminRequest(
   const method = request.method;
 
   // All admin routes require Cloudflare Access
-  const denied = requireAdmin(request);
+  const denied = await requireAdmin(request, env);
   if (denied) return denied;
 
   const geminiService = createGeminiService();
@@ -229,7 +231,7 @@ async function deleteAdminRecipe(
     await service.delete(id);
     return new Response(null, {
       status: 204,
-      headers: { "Access-Control-Allow-Origin": "*" },
+      headers: {},
     });
   } catch (e) {
     return jsonError(
@@ -240,5 +242,11 @@ async function deleteAdminRecipe(
 }
 
 function validateRecipeInput(input: unknown): RecipeInput | null {
-  return validateRecipe({ ...(input as Record<string, unknown>), id: "temp" });
+  const validated = validateRecipe({
+    ...(input as Record<string, unknown>),
+    id: "temp",
+  });
+  if (!validated) return null;
+  const { id: _id, ...recipeInput } = validated;
+  return recipeInput;
 }

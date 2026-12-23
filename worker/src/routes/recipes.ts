@@ -5,6 +5,8 @@ import { createRecipeService } from "../services/recipes";
 
 export interface Env {
   DB: D1Database;
+  CF_ACCESS_TEAM_DOMAIN?: string;
+  CF_ACCESS_AUD?: string;
 }
 
 export async function handleRecipesRequest(
@@ -28,7 +30,7 @@ export async function handleRecipesRequest(
     (path === "/api/recipes" || path === "/api/admin/recipes") &&
     method === "POST"
   ) {
-    const denied = requireAdmin(request);
+    const denied = await requireAdmin(request, env);
     if (denied) return denied;
     return createRecipe(request, service);
   }
@@ -50,7 +52,7 @@ export async function handleRecipesRequest(
 
     // PUT /api/admin/recipes/:id or PUT/DELETE /api/recipes/:id
     if (method === "PUT" || method === "DELETE") {
-      const denied = requireAdmin(request);
+      const denied = await requireAdmin(request, env);
       if (denied) return denied;
       if (method === "PUT") {
         return updateRecipe(id, request, service);
@@ -130,7 +132,7 @@ async function deleteRecipe(
     await service.delete(id);
     return new Response(null, {
       status: 204,
-      headers: { "Access-Control-Allow-Origin": "*" },
+      headers: {},
     });
   } catch (e) {
     return jsonError(

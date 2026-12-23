@@ -1,6 +1,18 @@
 name = "recipes-api"
 main = "worker/src/index.ts"
 compatibility_date = "2026-10-31"
+# Admin routes validate the Cloudflare Access JWT in the Worker, and the
+# workers.dev hostname is disabled so the API is only reachable through
+# the Access-protected custom domain.
+workers_dev = false
+
+[vars]
+CF_ACCESS_TEAM_DOMAIN = "spring-pond-66b4.cloudflareaccess.com"
+# Application Audience (AUD) tag of the Access app covering
+# recipes.ferquilex.be/admin/* and /api/admin/* (Zero Trust > Access
+# controls > Applications > Configure). Admin routes fail closed
+# while this is empty.
+CF_ACCESS_AUD = "691218f27d6deb6cdbcf8017142d6565ecaede1b1054a74803d3c5772aa47abc"
 
 [alias]
 "@shared/recipe" = "./shared/recipe.ts"
