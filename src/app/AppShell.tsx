@@ -55,9 +55,9 @@ function Brand() {
   );
 }
 
-function SiteNavigation({ variant }: { variant: "sidebar" | "strip" }) {
+function SiteNavigation() {
   return (
-    <nav className={`site-nav site-nav--${variant}`} aria-label="Site sections">
+    <nav className="site-nav" aria-label="Site sections">
       {siteLinks.map(({ label, href, icon: Icon, active }) => (
         <a
           key={label}
@@ -125,23 +125,20 @@ export function AppShell() {
 
   return (
     <div className="app-shell">
-      <aside className="sidebar">
+      <header className="topbar">
         <Brand />
-        <SiteNavigation variant="sidebar" />
-        <div className="sidebar__section">
-          <Navigation variant="sidebar" />
-          <ProfileLink />
-        </div>
+        <SiteNavigation />
+        <span className="topbar__profile">
+          <ProfileLink compact />
+        </span>
+      </header>
+
+      <aside className="sidebar">
+        <Navigation variant="sidebar" />
+        <ProfileLink />
       </aside>
 
       <div className="app-shell__content">
-        <header className="mobile-header">
-          <div className="mobile-header__row">
-            <Brand />
-            <ProfileLink compact />
-          </div>
-          <SiteNavigation variant="strip" />
-        </header>
         <main className="page-container">
           <Outlet />
         </main>
