@@ -114,6 +114,37 @@ function ProfileLink({ compact = false }: { compact?: boolean }) {
   );
 }
 
+function BottomNavigation() {
+  return (
+    <nav className="bottomnav" aria-label="Hoofdnavigatie">
+      {navigationItems.map(({ label, path, icon: Icon }) => (
+        <NavLink
+          aria-label={label}
+          className={({ isActive }) =>
+            `bottomnav__link${isActive ? " is-active" : ""}`
+          }
+          end={path === "/"}
+          key={path}
+          to={path}
+        >
+          <Icon aria-hidden="true" size={20} strokeWidth={2} />
+          <span>{label}</span>
+        </NavLink>
+      ))}
+      <NavLink
+        aria-label="Profiel en voorkeuren"
+        className={({ isActive }) =>
+          `bottomnav__link${isActive ? " is-active" : ""}`
+        }
+        to="/profile"
+      >
+        <UserRound aria-hidden="true" size={20} strokeWidth={2} />
+        <span>Profiel</span>
+      </NavLink>
+    </nav>
+  );
+}
+
 export function AppShell() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -128,9 +159,6 @@ export function AppShell() {
       <header className="topbar">
         <Brand />
         <SiteNavigation />
-        <span className="topbar__profile">
-          <ProfileLink compact />
-        </span>
       </header>
 
       <aside className="sidebar">
@@ -157,7 +185,7 @@ export function AppShell() {
         </button>
       )}
 
-      <Navigation variant="bottom" />
+      <BottomNavigation />
     </div>
   );
 }
