@@ -1549,6 +1549,12 @@
   white-space: nowrap;
 }
 
+.site-nav__link svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 auto;
+}
+
 .site-nav__link:hover {
   background: var(--color-surface-hover);
   color: var(--color-text);

@@ -1,34 +1,37 @@
+import { Plus, UserRound } from "lucide-react";
+import type { ComponentType } from "react";
 import {
-  Bike,
-  BookOpen,
-  Dumbbell,
-  Heart,
-  Home,
-  Music,
-  Plus,
-  UserRound,
-  type LucideIcon,
-} from "lucide-react";
+  ChordsheetsIcon,
+  CommuteIcon,
+  FitnessIcon,
+  HealthIcon,
+  HomeIcon,
+  RecipesIcon,
+} from "./siteIcons";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { navigationItems } from "./navigation";
 
 interface SiteLink {
   label: string;
   href: string;
-  icon: LucideIcon;
+  icon: ComponentType;
   active?: boolean;
 }
 
 const siteLinks: SiteLink[] = [
-  { label: "Home", href: "https://ferquilex.be", icon: Home },
-  { label: "Fitness", href: "https://fitness.ferquilex.be", icon: Dumbbell },
-  { label: "Health", href: "https://health.ferquilex.be", icon: Heart },
-  { label: "Chordsheets", href: "https://music.ferquilex.be", icon: Music },
-  { label: "Commute", href: "https://commute.ferquilex.be", icon: Bike },
+  { label: "Home", href: "https://ferquilex.be", icon: HomeIcon },
+  { label: "Fitness", href: "https://fitness.ferquilex.be", icon: FitnessIcon },
+  { label: "Health", href: "https://health.ferquilex.be", icon: HealthIcon },
+  {
+    label: "Chordsheets",
+    href: "https://music.ferquilex.be",
+    icon: ChordsheetsIcon,
+  },
+  { label: "Commute", href: "https://commute.ferquilex.be", icon: CommuteIcon },
   {
     label: "Recipes",
     href: "https://recipes.ferquilex.be",
-    icon: BookOpen,
+    icon: RecipesIcon,
     active: true,
   },
 ];
@@ -65,7 +68,7 @@ function SiteNavigation() {
           href={href}
           aria-current={active ? "page" : undefined}
         >
-          <Icon aria-hidden="true" size={20} strokeWidth={2} />
+          <Icon />
           <span>{label}</span>
         </a>
       ))}
@@ -89,7 +92,7 @@ function Navigation({ variant }: { variant: "sidebar" | "bottom" }) {
           key={path}
           to={path}
         >
-          <Icon aria-hidden="true" size={20} strokeWidth={2} />
+          <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
           <span>{label}</span>
         </NavLink>
       ))}
@@ -108,7 +111,7 @@ function ProfileLink({ compact = false }: { compact?: boolean }) {
       }
       to="/profile"
     >
-      <UserRound aria-hidden="true" size={20} strokeWidth={2} />
+      <UserRound aria-hidden="true" size={20} strokeWidth={1.8} />
       {!compact && <span>Profiel</span>}
     </NavLink>
   );
@@ -127,7 +130,7 @@ function BottomNavigation() {
           key={path}
           to={path}
         >
-          <Icon aria-hidden="true" size={20} strokeWidth={2} />
+          <Icon aria-hidden="true" size={20} strokeWidth={1.8} />
           <span>{label}</span>
         </NavLink>
       ))}
@@ -138,7 +141,7 @@ function BottomNavigation() {
         }
         to="/profile"
       >
-        <UserRound aria-hidden="true" size={20} strokeWidth={2} />
+        <UserRound aria-hidden="true" size={20} strokeWidth={1.8} />
         <span>Profiel</span>
       </NavLink>
     </nav>
