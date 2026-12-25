@@ -19,8 +19,8 @@ export default defineConfig({
         name: "Receptenboek",
         short_name: "Receptenboek",
         description: "Jouw persoonlijke receptenverzameling.",
-        theme_color: "#0a0d0f",
-        background_color: "#0a0d0f",
+        theme_color: "#eef2f6",
+        background_color: "#eef2f6",
         display: "standalone",
         start_url: "/",
         icons: [

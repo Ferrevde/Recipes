@@ -1,18 +1,75 @@
-import { BookOpen, ChefHat } from "lucide-react";
+import {
+  Bike,
+  BookOpen,
+  Dumbbell,
+  Heart,
+  Home,
+  Music,
+  Plus,
+  UserRound,
+  type LucideIcon,
+} from "lucide-react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { navigationItems } from "./navigation";
 
+interface SiteLink {
+  label: string;
+  href: string;
+  icon: LucideIcon;
+  active?: boolean;
+}
+
+const siteLinks: SiteLink[] = [
+  { label: "Home", href: "https://ferquilex.be", icon: Home },
+  { label: "Fitness", href: "https://fitness.ferquilex.be", icon: Dumbbell },
+  { label: "Health", href: "https://health.ferquilex.be", icon: Heart },
+  { label: "Chordsheets", href: "https://music.ferquilex.be", icon: Music },
+  { label: "Commute", href: "https://commute.ferquilex.be", icon: Bike },
+  {
+    label: "Recipes",
+    href: "https://recipes.ferquilex.be",
+    icon: BookOpen,
+    active: true,
+  },
+];
+
 function Brand() {
   return (
-    <div className="brand" aria-label="Receptenboek">
-      <span className="brand__mark" aria-hidden="true">
-        <ChefHat size={22} strokeWidth={2.4} />
-      </span>
-      <span>
-        <strong>Receptenboek</strong>
-        <small>Persoonlijke receptenverzameling</small>
-      </span>
-    </div>
+    <a className="brand" href="https://ferquilex.be" aria-label="Ferre — home">
+      <svg
+        className="brand__wave"
+        viewBox="0 0 48 20"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M2 12c6-8 10-8 14-2s8 6 14-2 8-6 16 0"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3.5"
+          strokeLinecap="round"
+        />
+      </svg>
+      <span>Ferre</span>
+    </a>
+  );
+}
+
+function SiteNavigation({ variant }: { variant: "sidebar" | "strip" }) {
+  return (
+    <nav className={`site-nav site-nav--${variant}`} aria-label="Site sections">
+      {siteLinks.map(({ label, href, icon: Icon, active }) => (
+        <a
+          key={label}
+          className={`site-nav__link${active ? " is-active" : ""}`}
+          href={href}
+          aria-current={active ? "page" : undefined}
+        >
+          <Icon aria-hidden="true" size={20} strokeWidth={2} />
+          <span>{label}</span>
+        </a>
+      ))}
+    </nav>
   );
 }
 
@@ -33,7 +90,7 @@ function Navigation({ variant }: { variant: "sidebar" | "bottom" }) {
           to={path}
         >
           <Icon aria-hidden="true" size={20} strokeWidth={2} />
-          <span>{variant === "bottom" ? label : label}</span>
+          <span>{label}</span>
         </NavLink>
       ))}
     </nav>
@@ -51,7 +108,7 @@ function ProfileLink({ compact = false }: { compact?: boolean }) {
       }
       to="/profile"
     >
-      <BookOpen aria-hidden="true" size={20} strokeWidth={2} />
+      <UserRound aria-hidden="true" size={20} strokeWidth={2} />
       {!compact && <span>Profiel</span>}
     </NavLink>
   );
@@ -70,14 +127,20 @@ export function AppShell() {
     <div className="app-shell">
       <aside className="sidebar">
         <Brand />
-        <Navigation variant="sidebar" />
-        <ProfileLink />
+        <SiteNavigation variant="sidebar" />
+        <div className="sidebar__section">
+          <Navigation variant="sidebar" />
+          <ProfileLink />
+        </div>
       </aside>
 
       <div className="app-shell__content">
         <header className="mobile-header">
-          <Brand />
-          <ProfileLink compact />
+          <div className="mobile-header__row">
+            <Brand />
+            <ProfileLink compact />
+          </div>
+          <SiteNavigation variant="strip" />
         </header>
         <main className="page-container">
           <Outlet />
@@ -92,7 +155,7 @@ export function AppShell() {
           title="Recept toevoegen"
           onClick={() => navigate("/admin/recipes/new")}
         >
-          <BookOpen aria-hidden="true" size={22} />
+          <Plus aria-hidden="true" size={22} />
           <span>Toevoegen</span>
         </button>
       )}

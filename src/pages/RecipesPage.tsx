@@ -6,7 +6,6 @@ import { recipeCategories, recipeCategoryLabels } from "../../shared/recipe";
 import { useAuth } from "../features/auth/AuthContext";
 import { accountApi, recipesApi } from "../features/recipes/recipeApi";
 import { RecipeCard } from "../features/recipes/RecipeCard";
-import { PageHeader } from "../components/PageHeader";
 
 export function RecipesPage() {
   const navigate = useNavigate();
@@ -114,11 +113,13 @@ export function RecipesPage() {
 
   return (
     <div className="recipes-page">
-      <PageHeader
-        eyebrow="De verzameling"
-        title="Alle recepten"
-        description="Zoek op naam, ingrediënt of tag en filter daarna op categorie."
-      />
+      <section className="recipes-hero">
+        <div className="recipes-hero__text">
+          <p className="eyebrow">De verzameling</p>
+          <h1>Alle recepten</h1>
+          <p>Zoek op naam, ingrediënt of tag en filter daarna op categorie.</p>
+        </div>
+      </section>
 
       <div className="recipes-toolbar">
         <div className="recipes-search">

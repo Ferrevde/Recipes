@@ -239,7 +239,7 @@
 .weekmenu-recipe.is-selected .weekmenu-recipe__button {
   border-color: var(--color-accent);
   background: var(--color-accent);
-  color: #fffaf0;
+  color: #ffffff;
 }
 
 @media (max-width: 900px) {
