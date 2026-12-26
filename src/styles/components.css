@@ -1700,3 +1700,71 @@
     bottom: 6.4rem;
   }
 }
+
+/* Desktop top bar: left-aligned, equal tabs, site colours (nav template) */
+.topbar {
+  justify-content: flex-start;
+}
+
+.site-nav {
+  margin: 0;
+}
+
+.site-nav__link {
+  width: 8.75rem;
+  justify-content: center;
+  padding: 0 0.5rem;
+  border: 1.5px solid color-mix(in srgb, var(--tab) 55%, #fff);
+  color: var(--color-text);
+  background: #fff;
+}
+
+.site-nav__link svg {
+  color: var(--tab);
+}
+
+.site-nav__link:hover {
+  background: color-mix(in srgb, var(--tab) 10%, #fff);
+  color: var(--color-text);
+}
+
+.site-nav__link.is-active {
+  background: color-mix(in srgb, var(--tab) 14%, #fff);
+  border-color: var(--tab);
+  color: var(--tab);
+}
+
+.site-nav__link:nth-child(1) {
+  --tab: #2f6fb4;
+}
+.site-nav__link:nth-child(2) {
+  --tab: #e4572e;
+}
+.site-nav__link:nth-child(3) {
+  --tab: #2e9e6b;
+}
+.site-nav__link:nth-child(4) {
+  --tab: #7c5cbf;
+}
+.site-nav__link:nth-child(5) {
+  --tab: #0e93a8;
+}
+.site-nav__link:nth-child(6) {
+  --tab: #d98a1f;
+}
+
+/* In-site active states in Recipes amber */
+.navigation__link.is-active,
+.bottomnav__link.is-active,
+.mobile-profile-link.is-active {
+  border-color: #d98a1f;
+  background: color-mix(in srgb, #d98a1f 14%, #fff);
+  color: #8f5c0e;
+}
+
+@media (max-width: 840px) {
+  .site-nav__link {
+    width: auto;
+    padding: 0.35rem 0.1rem;
+  }
+}
