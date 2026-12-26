@@ -1768,3 +1768,30 @@
     padding: 0.35rem 0.1rem;
   }
 }
+
+/* Correction: no permanent outlines, only the active tab gets a light touch */
+.site-nav__link {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.site-nav__link svg {
+  color: inherit;
+}
+
+.site-nav__link:hover {
+  background: color-mix(in srgb, var(--tab) 8%, #fff);
+  color: var(--color-text);
+}
+
+.site-nav__link.is-active {
+  background: color-mix(in srgb, var(--tab) 14%, #fff);
+  color: var(--tab);
+}
+
+.navigation__link.is-active,
+.bottomnav__link.is-active,
+.mobile-profile-link.is-active {
+  border-color: transparent;
+}
