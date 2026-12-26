@@ -58,9 +58,14 @@ export function ChordsheetsIcon() {
 export function CommuteIcon() {
   return (
     <Pictogram>
-      <circle cx="6" cy="17" r="3.4" />
-      <circle cx="18" cy="17" r="3.4" />
-      <path d="M6 17 10.2 9h4.6L18 17M10.2 9 8.8 6H6.4M14.8 9l-2.2 8" />
+      <circle cx="5.6" cy="17" r="3.1" />
+      <circle cx="18.4" cy="17" r="3.1" />
+      <path d="M5.6 17 9.2 9.2h6.9l2.3 7.8" />
+      <path d="M9.2 9.2l2.4 7.3 4.9-6.4" />
+      <path d="M11.6 16.5H5.6" />
+      <path d="M16.1 9.2l.4 1.9" />
+      <path d="M16.1 9.2l-.7-1.9h-1.9" />
+      <path d="M7.5 7.9h3.1" />
     </Pictogram>
   );
 }
